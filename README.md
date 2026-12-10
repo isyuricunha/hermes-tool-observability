@@ -16,3 +16,9 @@ No shared metrics or remote exporters are enabled by this plugin.
 Read only with SQLite, for example:
 SELECT tool,status,SUM(calls),SUM(duration_sum_ms)/NULLIF(SUM(timed_calls),0),
 MAX(duration_max_ms),SUM(output_bytes) FROM daily GROUP BY tool,status;
+
+## Releases
+
+[![CI](https://github.com/isyuricunha/hermes-tool-observability/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/isyuricunha/hermes-tool-observability/actions/workflows/test.yml) [![Release](https://img.shields.io/github/v/release/isyuricunha/hermes-tool-observability)](https://github.com/isyuricunha/hermes-tool-observability/releases)
+
+CI runs offline regression tests against a pinned Hermes runtime. Semantic Release maintains version stamps and the changelog after successful tests on `main`. Releases do not deploy to a running agent.
