@@ -1,0 +1,5 @@
+name: tool-observability
+version: "0.1.0"
+description: Local aggregate tool latency, outcomes and output size.
+provides_hooks:
+  - post_tool_call
