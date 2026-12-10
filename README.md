@@ -17,6 +17,24 @@ Read only with SQLite, for example:
 SELECT tool,status,SUM(calls),SUM(duration_sum_ms)/NULLIF(SUM(timed_calls),0),
 MAX(duration_max_ms),SUM(output_bytes) FROM daily GROUP BY tool,status;
 
+## Installation
+
+Requires [Hermes Agent](https://github.com/NousResearch/hermes-agent) 1.0 with the native plugin manager.
+
+```bash
+hermes plugins install isyuricunha/hermes-tool-observability --enable
+hermes plugins doctor tool-observability --ci
+```
+
+## Update and removal
+
+```bash
+hermes plugins update tool-observability
+hermes plugins disable tool-observability
+```
+
+Use the activation information printed by Hermes. Start a new session when required; restart an existing gateway only when idle if Hermes reports that it is necessary.
+
 ## Releases
 
 [![CI](https://github.com/isyuricunha/hermes-tool-observability/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/isyuricunha/hermes-tool-observability/actions/workflows/test.yml) [![Release](https://img.shields.io/github/v/release/isyuricunha/hermes-tool-observability)](https://github.com/isyuricunha/hermes-tool-observability/releases)
