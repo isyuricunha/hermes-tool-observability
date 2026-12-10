@@ -1,4 +1,4 @@
-# Tool observability
+# Hermes Tool Observability
 
 Local, profile-scoped daily aggregates from Hermes' native post_tool_call observer.
 The observer never changes tool results, performs network requests, invokes tools,
@@ -16,6 +16,16 @@ No shared metrics or remote exporters are enabled by this plugin.
 Read only with SQLite, for example:
 SELECT tool,status,SUM(calls),SUM(duration_sum_ms)/NULLIF(SUM(timed_calls),0),
 MAX(duration_max_ms),SUM(output_bytes) FROM daily GROUP BY tool,status;
+
+## Purpose and use cases
+
+Provide lightweight operational visibility through local daily aggregates. Store counts, measured duration and output sizes instead of tool arguments, raw results or conversation text.
+
+Typical use cases:
+
+- Identify frequently failing tools from aggregate outcome counts.
+- Find tool categories with high cumulative latency or repeated slow calls.
+- Estimate tool-output volume while keeping raw transcripts out of the metrics database.
 
 ## Installation
 
